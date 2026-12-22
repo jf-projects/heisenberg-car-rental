@@ -1,0 +1,71 @@
+
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { siteConfig } from "@/config/site";
+
+export default function MobileMenu() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const closeMenu = () => setIsOpen(false);
+
+    return (
+        <>
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="text-white hover:text-emerald-400 transition"
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isOpen}
+            >
+                {isOpen ? <X size={25} /> : <Menu size={25} />}
+            </button>
+
+            {isOpen && (
+                <div className="fixed inset-0 z-100 bg-black/95 backdrop-blur-xl">
+                    <div className="flex items-center justify-between p-6 border-b border-white/10">
+                        <span className="text-xl font-bold text-white">
+                            HEISEN<span className="text-emerald-500">BERG</span>
+                        </span>
+
+                        <button onClick={closeMenu} aria-label="Close menu">
+                            <X size={26} className="text-white" />
+                        </button>
+                    </div>
+
+                    <nav className="flex flex-col gap-6 p-8">
+                        {siteConfig.navigation.map((item) => (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={closeMenu}
+                                className="text-xl text-white hover:text-emerald-500 transition"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+
+                        <Link
+                            href="/quote"
+                            onClick={closeMenu}
+                            className="mt-2 bg-emerald-700 hover:bg-emerald-600 text-white text-center py-2.5 px-5 rounded-full text-sm font-medium"
+                        >
+                            Get a Quote
+                        </Link>
+
+                        <a
+                            href={`https://wa.me/${siteConfig.whatsapp}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-2 border border-emerald-700 text-white py-4 rounded-full"
+                        >
+                            <MessageCircle size={19} />
+                            Chat on WhatsApp
+                        </a>
+                    </nav>
+                </div>
+            )}
+        </>
+    );
+}
