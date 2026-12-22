@@ -9,9 +9,9 @@ export const siteConfig = {
     address: "Your business address",
     navigation: [
         { label: "Home", href: "/" },
-        { label: "Vehicles", href: "#vehicles" },
-        { label: "Services", href: "#services" },
-        { label: "Popular Routes", href: "#routes" },
-        { label: "How It Works", href: "#how-it-works" },
+        { label: "Vehicles", href: "/#vehicles" },
+        { label: "Services", href: "/#services" },
+        { label: "Popular Routes", href: "/#routes" },
+        { label: "How It Works", href: "/#how-it-works" },
     ],
 };
