@@ -23,7 +23,7 @@ export default function MobileMenu() {
             </button>
 
             {isOpen && (
-                <div className="fixed inset-0 z-[100] min-h-dvh bg-[#080A09]">
+                <div className="fixed inset-0 z-100 min-h-dvh bg-[#080A09]">
                     <div className="flex items-center justify-between p-6 border-b border-white/10">
                         <span className="text-xl font-bold text-white">
                             HEISEN<span className="text-rose-500">BERG</span>

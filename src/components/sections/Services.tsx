@@ -95,7 +95,7 @@ export default function Services() {
                         return (
                             <div
                                 key={service.number}
-                                className="group relative flex flex-col min-h-64 overflow-hidden rounded-xl border border-[#26332B] bg-[#111512] p-6 transition-all duration-300 hover:border-rose-700/70"
+                                className="group relative flex flex-col min-h-64 overflow-hidden rounded-xl border border-[#26332B] bg-[#0D110E] p-6 transition-all duration-300 hover:border-rose-700/70"
                             >
                                 <div className="flex items-start justify-between">
                                     <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-rose-950 text-rose-400 transition-colors group-hover:bg-rose-900">

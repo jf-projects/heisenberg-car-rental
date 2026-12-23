@@ -3,9 +3,9 @@ export const siteConfig = {
     name: "Heisenberg Car Rental",
     description: "Premium car rental and transportation services.",
     url: "https://yourdomain.com",
-    whatsapp: "69552372673",
+    whatsapp: "+639552372673",
     email: "adrisuperlakas2.0@gmail.com",
-    phone: "+69552372673",
+    phone: "+639552372673",
     address: "Your business address",
     navigation: [
         { label: "Home", href: "/" },

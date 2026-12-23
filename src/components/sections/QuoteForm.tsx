@@ -42,10 +42,12 @@ export default function QuoteForm() {
     const [minDate, setMinDate] = useState("");
     const [pickup, setPickup] = useState("");
     const [dropoff, setDropoff] = useState("");
+    const [vehicle, setVehicle] = useState("");
     const [routeData, setRouteData] = useState<RouteData | null>(null);
     const [loadingRoute, setLoadingRoute] = useState(false);
     const [routeError, setRouteError] = useState("");
 
+    // Set minimum date and read optional URL parameters
     useEffect(() => {
         const today = new Date();
         const localDate = [
@@ -56,6 +58,44 @@ export default function QuoteForm() {
 
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setMinDate(localDate);
+
+        const params = new URLSearchParams(window.location.search);
+
+        const formatLocation = (value: string) =>
+            value
+                .replace(/[-_]+/g, " ")
+                .trim()
+                .replace(/\b\w/g, (char) => char.toUpperCase());
+
+        const from = params.get("from");
+        const to = params.get("to");
+        const vehicleParam = params.get("vehicle");
+
+        if (from) setPickup(formatLocation(from));
+        if (to) setDropoff(formatLocation(to));
+
+        if (vehicleParam) {
+            const normalizedVehicle = vehicleParam
+                .replace(/[-_]+/g, " ")
+                .trim()
+                .toLowerCase();
+
+            const vehicles = [
+                "SUV",
+                "Sedan",
+                "Van",
+                "Premium SUV",
+                "Premium Van",
+                "MPV",
+                "Any Available Vehicle",
+            ];
+
+            const matchedVehicle = vehicles.find(
+                (item) => item.toLowerCase() === normalizedVehicle
+            );
+
+            if (matchedVehicle) setVehicle(matchedVehicle);
+        }
     }, []);
 
     const handlePreviewRoute = async () => {
@@ -222,7 +262,7 @@ ${form.get("message") || "None"}
     const labelClass = "mb-2 block text-sm font-semibold text-[#26332B]";
 
     const sectionTitleClass =
-        "mb-5 text-sm font-bold tracking-wider text-[#075E3B] uppercase";
+        "mb-5 text-sm font-bold tracking-wider text-[#E11D48] uppercase";
 
     return (
         <section className="pb-24 pt-6 md:pb-32">
@@ -246,7 +286,7 @@ ${form.get("message") || "None"}
 
                         <div className="mt-12 space-y-6">
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f3eeef] text-[#E11D48]">
                                     <MessageCircle size={21} />
                                 </div>
                                 <div>
@@ -258,7 +298,7 @@ ${form.get("message") || "None"}
                             </div>
 
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f3eeef] text-[#E11D48]">
                                     <MapPin size={21} />
                                 </div>
                                 <div>
@@ -270,7 +310,7 @@ ${form.get("message") || "None"}
                             </div>
 
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f3eeef] text-[#E11D48]">
                                     <CalendarDays size={21} />
                                 </div>
                                 <div>
@@ -398,7 +438,7 @@ ${form.get("message") || "None"}
                                             type="button"
                                             onClick={handlePreviewRoute}
                                             disabled={loadingRoute || !pickup.trim() || !dropoff.trim()}
-                                            className="flex w-full items-center justify-center gap-2 border border-[#075E3B] px-4 py-3 text-sm font-semibold text-[#075E3B] transition hover:bg-[#075E3B] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="flex w-full items-center justify-center gap-2 border border-[#E11D48] px-4 py-3 text-sm font-semibold text-[#E11D48] transition hover:bg-[#E11D48] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {loadingRoute ? (
                                                 <>
@@ -514,19 +554,16 @@ ${form.get("message") || "None"}
                                         <select
                                             name="vehicle"
                                             className={inputClass}
-                                            defaultValue=""
+                                            value={vehicle}
+                                            onChange={(e) => setVehicle(e.target.value)}
                                             required
                                         >
                                             <option value="" disabled>
                                                 Select vehicle category
                                             </option>
-                                            <option value="SUV">SUV</option>
+                                            <option value="MPV">MPV / SUV</option>
                                             <option value="Sedan">Sedan</option>
                                             <option value="Van">Van</option>
-                                            <option value="Premium SUV">Premium SUV</option>
-                                            <option value="Premium Van">Premium Van</option>
-                                            <option value="MPV">MPV</option>
-                                            <option value="Any Available Vehicle">Any Available Vehicle</option>
                                         </select>
                                     </div>
                                 </div>
@@ -557,7 +594,7 @@ ${form.get("message") || "None"}
                             {/* SUBMIT BUTTON */}
                             <button
                                 type="submit"
-                                className="group flex w-full items-center justify-center gap-3 bg-[#075E3B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#E11D48]"
+                                className="group flex w-full items-center justify-center gap-3 bg-[#E11D48] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#E11D48]"
                             >
                                 Request a Quote
                                 <ArrowUpRight

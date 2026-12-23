@@ -27,7 +27,7 @@ export default function Hero() {
             <div className="absolute inset-0 bg-linear-to-t from-[#080A09] via-transparent to-black/30" />
 
             {/* Hero Content */}
-            <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24">
+            <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24 pt-36 pb-20 md:pt-40 md:pb-24">
                 <div className="max-w-3xl">
                     {/* Eyebrow */}
                     <div className="flex items-center gap-3 mb-7">
@@ -38,14 +38,14 @@ export default function Hero() {
                     </div>
 
                     {/* Heading */}
-                    <h1 className="text-5xl sm:text-6xl lg:text-8xl font-semibold text-white leading-[1.05] tracking-tight">
+                    <h1 className="text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.05] tracking-tight">
                         Your Journey.
                         <br />
                         <span className="text-rose-500">Our Priority.</span>
                     </h1>
 
                     {/* Description */}
-                    <p className="mt-7 text-gray-300 text-base md:text-lg leading-8 max-w-xl">
+                    <p className="mt-6 text-sm md:text-base leading-7 text-gray-300 max-w-lg">
                         Experience safe, reliable, and comfortable private transportation with professional drivers dedicated to making every journey convenient and hassle-free.
                         Whether you need a ride within Angeles City, Clark Airport, or anywhere in Pampanga, require transfers to NAIA International Airport or anywhere in Metro Manila, or are planning a long-distance journey, HEISENBERG CAR RENTALS is ready to take you to your destination.
                     </p>

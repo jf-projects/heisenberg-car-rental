@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
 
 const routes = [
     {
@@ -21,7 +20,7 @@ const routes = [
             "Porac",
             "Guagua",
         ],
-        image: "/images/routes/baguio.jpg",
+        image: "/images/routes/angeles-city.jpg",
     },
     {
         title: "Manila & Metro Manila",
@@ -39,7 +38,7 @@ const routes = [
             "Parañaque",
             "Mandaluyong",
         ],
-        image: "/images/routes/baguio.jpg",
+        image: "/images/routes/manila.jpg",
     },
     {
         title: "North Luzon",
@@ -70,7 +69,7 @@ const routes = [
             "Tagaytay",
             "Quezon Province",
         ],
-        image: "/images/routes/baguio.jpg",
+        image: "/images/routes/tagaytay.jpg",
     },
     {
         title: "Airport Transfers",
@@ -84,7 +83,7 @@ const routes = [
             "NAIA Terminal 3",
             "NAIA Terminal 4",
         ],
-        image: "/images/routes/baguio.jpg",
+        image: "/images/routes/naia.jpg",
     },
 ];
 
@@ -94,7 +93,7 @@ export default function PopularRoutes() {
             <div className="w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24">
                 {/* Section Heading */}
                 {/* Section Heading */}
-                <div className="relative mb-14 overflow-hidden rounded-2xl border border-[#26332B] bg-[#111512] px-6 py-10 md:px-10 md:py-14">
+                <div className="relative mb-14 overflow-hidden rounded-2xl border border-[#26332B] bg-[#080A09] px-6 py-10 md:px-10 md:py-14">
                     {/* Decorative Background */}
                     <div className="pointer-events-none absolute -right-10 -top-20 h-72 w-72 rounded-full border border-rose-500/10" />
                     <div className="pointer-events-none absolute -right-2 -top-12 h-56 w-56 rounded-full border border-rose-500/10" />
@@ -149,10 +148,10 @@ export default function PopularRoutes() {
                     {routes.map((route, index) => (
                         <div
                             key={route.title}
-                            className="group flex flex-col overflow-hidden rounded-xl border border-[#26332B] bg-[#111512] transition-all duration-300 hover:border-rose-700/70"
+                            className="group flex flex-col overflow-hidden rounded-xl border border-[#26332B] bg-[#080A09] transition-all duration-300 hover:border-rose-700/70"
                         >
                             {/* Destination Image */}
-                            <div className="relative aspect-[16/9] overflow-hidden bg-[#171D19]">
+                            <div className="relative aspect-video overflow-hidden bg-[#171D19]">
                                 <Image
                                     src={route.image}
                                     alt={`${route.title} - HEISENBERG CAR RENTALS`}
@@ -210,9 +209,7 @@ export default function PopularRoutes() {
                                 <div className="mt-auto pt-5">
                                     <div className="border-t border-[#26332B] pt-4">
                                         <Link
-                                            href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                                                `Hi! I would like to get a quote for transportation to ${route.title}.`
-                                            )}`}
+                                            href={`/quote?from=${encodeURIComponent(route.title.toLowerCase())}&to=${encodeURIComponent(route.title.toLowerCase())}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="flex items-center justify-between text-xs font-semibold text-[#F5F5F0] transition-colors hover:text-rose-400"

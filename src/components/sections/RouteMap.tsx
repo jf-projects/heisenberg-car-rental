@@ -25,7 +25,7 @@ type RouteMapProps = {
 
 const pickupIcon = L.divIcon({
     className: "",
-    html: `<div style="width:18px;height:18px;background:#075E3B;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #0005"></div>`,
+    html: `<div style="width:18px;height:18px;background:#E11D48;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #0005"></div>`,
     iconSize: [18, 18],
     iconAnchor: [9, 9],
 });
@@ -76,7 +76,7 @@ export default function RouteMap({ pickup, dropoff, route }: RouteMapProps) {
                 <GeoJSON
                     data={route}
                     style={{
-                        color: "#075E3B",
+                        color: "#E11D48",
                         weight: 5,
                         opacity: 0.85,
                     }}

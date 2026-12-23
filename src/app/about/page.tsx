@@ -117,7 +117,7 @@ export default function AboutPage() {
 
                     <div className="relative">
                         <div className="absolute -inset-3 rounded-2xl border border-[#E11D48]/20" />
-                        <div className="relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-xl bg-[#111512] p-8 md:min-h-[460px] md:p-12">
+                        <div className="relative flex min-h-95 flex-col justify-end overflow-hidden rounded-xl bg-[#E11D48] p-8 md:min-h-[460px] md:p-12">
                             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(22,133,83,0.2),transparent_60%)]" />
 
                             <div className="relative z-10">
@@ -221,7 +221,7 @@ export default function AboutPage() {
             {/* MISSION & PROMISE */}
             <section className="border-y border-white/10 bg-[#0D110E] py-24 md:py-32">
                 <div className={`${containerClass} grid gap-6 md:grid-cols-2`}>
-                    <div className="rounded-xl border border-white/10 bg-[#111512] p-8 md:p-12">
+                    <div className="rounded-xl border border-white/10 bg-[#E11D48] p-8 md:p-12">
                         <Target
                             size={32}
                             strokeWidth={1.5}
@@ -244,7 +244,7 @@ export default function AboutPage() {
                         </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-[#111512] p-8 md:p-12">
+                    <div className="rounded-xl border border-white/10 bg-[#E11D48] p-8 md:p-12">
                         <HeartHandshake
                             size={32}
                             strokeWidth={1.5}
@@ -290,7 +290,7 @@ export default function AboutPage() {
 
                             <Link
                                 href="/quote"
-                                className="mt-9 inline-flex items-center gap-3 rounded-md bg-[#E11D48] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#075E3B]"
+                                className="mt-9 inline-flex items-center gap-3 rounded-md bg-[#E11D48] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#E11D48]"
                             >
                                 Get a Quote
                                 <ArrowUpRight size={18} />

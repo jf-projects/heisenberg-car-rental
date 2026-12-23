@@ -177,7 +177,7 @@ export default function LocationAutocomplete({
                                 onClick={() => handleSelect(suggestion)}
                                 className="flex w-full items-start gap-3 border-b border-[#F0F2F0] px-4 py-3 text-left transition last:border-0 hover:bg-[#F5F6F5]"
                             >
-                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center bg-[#F0F5F1] text-[#075E3B]">
+                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center bg-[#F0F5F1] text-[#E11D48]">
                                     <SuggestionIcon type={suggestion.icon} />
                                 </span>
                                 <span className="min-w-0 flex-1">

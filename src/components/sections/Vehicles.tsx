@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Users, Briefcase, Settings2 } from "lucide-react";
-import { siteConfig } from "@/config/site";
 
 const vehicles = [
     {
@@ -23,7 +22,7 @@ const vehicles = [
     },
     {
         name: "MPV / SUV",
-        category: "MPV / SUV",
+        category: "SUV",
         models: [
             "Nissan Livina (Red)",
             "Mitsubishi Xpander",
@@ -33,7 +32,7 @@ const vehicles = [
         passengers: "7 Passengers",
         luggage: "3 Bags",
         transmission: "Automatic",
-        image: "/images/vehicles/suv.jpg",
+        image: "/images/vehicles/mpv.jpg",
         description:
             "Spacious and versatile vehicles, ideal for family trips, airport transfers, business travel, and group transportation.",
     },
@@ -80,10 +79,10 @@ export default function Vehicles() {
                     {vehicles.map((vehicle) => (
                         <div
                             key={vehicle.name}
-                            className="group flex h-full w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#26332B] bg-[#111512] transition-all duration-300 hover:border-rose-700/70 sm:w-[45%] xl:w-auto"
+                            className="group flex h-full w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#080A09] bg-[#080A09] transition-all duration-300 hover:border-rose-700/70 sm:w-[45%] xl:w-auto"
                         >
                             {/* Vehicle Image */}
-                            <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-[#171D19]">
+                            <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-[#3B0B16]">
                                 <Image
                                     src={vehicle.image}
                                     alt={vehicle.name}
@@ -103,21 +102,20 @@ export default function Vehicles() {
                                     {vehicle.name}
                                 </h3>
 
-                                {/* Fixed Description Height */}
-                                <p className="mt-2 min-h-[72px] text-xs leading-6 text-[#A3AAA5]">
+                                <p className="mt-2 min-h-[72px] text-xs leading-6 text-[#D0BFC3]">
                                     {vehicle.description}
                                 </p>
 
                                 {/* Available Models */}
                                 <div className="mt-4 min-h-[112px]">
-                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-rose-500">
+                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-rose-400">
                                         Available Models
                                     </span>
                                     <ul className="mt-2 space-y-1.5">
                                         {vehicle.models.map((model) => (
                                             <li
                                                 key={model}
-                                                className="flex items-center gap-2 text-xs text-[#C2C9C3]"
+                                                className="flex items-center gap-2 text-xs text-[#E5DADD]"
                                             >
                                                 <span className="h-1 w-1 shrink-0 rounded-full bg-rose-500" />
                                                 {model}
@@ -127,22 +125,22 @@ export default function Vehicles() {
                                 </div>
 
                                 {/* Specifications */}
-                                <div className="my-4 grid min-h-[65px] grid-cols-3 items-center gap-2 border-y border-[#26332B] py-4">
+                                <div className="my-4 grid min-h-16.25 grid-cols-3 items-center gap-2 border-y border-[#4A1D28] py-4">
                                     <div className="flex flex-col gap-1.5">
-                                        <Users size={15} className="text-rose-500" />
-                                        <span className="text-[10px] text-[#A3AAA5]">
+                                        <Users size={15} className="text-rose-400" />
+                                        <span className="text-[10px] text-[#D0BFC3]">
                                             {vehicle.passengers}
                                         </span>
                                     </div>
                                     <div className="flex flex-col gap-1.5">
-                                        <Briefcase size={15} className="text-rose-500" />
-                                        <span className="text-[10px] text-[#A3AAA5]">
+                                        <Briefcase size={15} className="text-rose-400" />
+                                        <span className="text-[10px] text-[#D0BFC3]">
                                             {vehicle.luggage}
                                         </span>
                                     </div>
                                     <div className="flex flex-col gap-1.5">
-                                        <Settings2 size={15} className="text-rose-500" />
-                                        <span className="text-[10px] text-[#A3AAA5]">
+                                        <Settings2 size={15} className="text-rose-400" />
+                                        <span className="text-[10px] text-[#D0BFC3]">
                                             {vehicle.transmission}
                                         </span>
                                     </div>
@@ -151,11 +149,7 @@ export default function Vehicles() {
                                 {/* Quote Button */}
                                 <div className="mt-auto pt-2">
                                     <Link
-                                        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                                            `Hi! I'm interested in renting a ${vehicle.name}. Can I get a quote?`
-                                        )}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href={`/quote?vehicle=${encodeURIComponent(vehicle.category.toLowerCase())}`}
                                         className="flex w-full items-center justify-center gap-2 rounded-full bg-rose-700 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-rose-600"
                                     >
                                         Get a Quote
