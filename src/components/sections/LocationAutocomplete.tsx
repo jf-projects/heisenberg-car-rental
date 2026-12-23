@@ -187,7 +187,7 @@ export default function LocationAutocomplete({
                                     <span className="mt-0.5 block truncate text-xs text-[#68716B]">
                                         {suggestion.details}
                                     </span>
-                                    <span className="mt-1 block text-[10px] uppercase tracking-wider text-[#168553]">
+                                    <span className="mt-1 block text-[10px] uppercase tracking-wider text-[#E11D48]">
                                         {suggestion.category}
                                     </span>
                                 </span>

@@ -15,7 +15,7 @@ export default function MobileMenu() {
         <>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-white hover:text-emerald-400 transition"
+                className="text-white hover:text-rose-400 transition"
                 aria-label={isOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isOpen}
             >
@@ -23,14 +23,14 @@ export default function MobileMenu() {
             </button>
 
             {isOpen && (
-                <div className="fixed inset-0 z-100 bg-black/95 backdrop-blur-xl">
+                <div className="fixed inset-0 z-[100] min-h-dvh bg-[#080A09]">
                     <div className="flex items-center justify-between p-6 border-b border-white/10">
                         <span className="text-xl font-bold text-white">
-                            HEISEN<span className="text-emerald-500">BERG</span>
+                            HEISEN<span className="text-rose-500">BERG</span>
                         </span>
 
                         <button onClick={closeMenu} aria-label="Close menu">
-                            <X size={26} className="text-white" />
+                            <X size={26} className="text-white hover:text-rose-400 transition" />
                         </button>
                     </div>
 
@@ -40,7 +40,7 @@ export default function MobileMenu() {
                                 key={item.href}
                                 href={item.href}
                                 onClick={closeMenu}
-                                className="text-xl text-white hover:text-emerald-500 transition"
+                                className="text-xl font-medium text-white hover:text-rose-500 transition"
                             >
                                 {item.label}
                             </Link>
@@ -49,7 +49,7 @@ export default function MobileMenu() {
                         <Link
                             href="/quote"
                             onClick={closeMenu}
-                            className="mt-2 bg-emerald-700 hover:bg-emerald-600 text-white text-center py-2.5 px-5 rounded-full text-sm font-medium"
+                            className="mt-2 bg-rose-700 hover:bg-rose-600 text-white text-center py-3 px-5 rounded-full text-sm font-semibold transition"
                         >
                             Get a Quote
                         </Link>
@@ -58,7 +58,7 @@ export default function MobileMenu() {
                             href={`https://wa.me/${siteConfig.whatsapp}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-2 border border-emerald-700 text-white py-4 rounded-full"
+                            className="flex items-center justify-center gap-2 border border-rose-700 text-white py-4 rounded-full hover:bg-rose-700/10 transition"
                         >
                             <MessageCircle size={19} />
                             Chat on WhatsApp

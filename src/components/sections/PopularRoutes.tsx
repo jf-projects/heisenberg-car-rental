@@ -1,32 +1,89 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 const routes = [
     {
-        from: "Angeles City",
-        to: "Clark International Airport",
-        label: "Airport Transfer",
+        title: "Angeles City & Pampanga",
+        label: "Home Base",
+        description:
+            "Private transportation throughout Angeles City, Clark, and Pampanga.",
+        destinations: [
+            "Angeles City",
+            "Clark International Airport",
+            "Clark Freeport Zone",
+            "Dau, Mabalacat",
+            "San Fernando",
+            "Mexico",
+            "Magalang",
+            "Porac",
+            "Guagua",
+        ],
         image: "/images/routes/baguio.jpg",
     },
     {
-        from: "Angeles City",
-        to: "Manila",
-        label: "City Transfer",
+        title: "Manila & Metro Manila",
+        label: "City Transfers",
+        description:
+            "Convenient private transfers to business districts, hotels, and destinations across Metro Manila.",
+        destinations: [
+            "NAIA Terminals 1–4",
+            "Makati",
+            "Bonifacio Global City",
+            "Taguig",
+            "Quezon City",
+            "Manila",
+            "Pasay",
+            "Parañaque",
+            "Mandaluyong",
+        ],
         image: "/images/routes/baguio.jpg",
     },
     {
-        from: "Angeles City",
-        to: "Baguio",
+        title: "North Luzon",
         label: "Out of Town",
+        description:
+            "Comfortable long-distance transportation to destinations across Northern Luzon.",
+        destinations: [
+            "Subic",
+            "Olongapo",
+            "Bataan",
+            "Zambales",
+            "Tarlac",
+            "Pangasinan",
+            "La Union",
+            "Baguio City",
+        ],
         image: "/images/routes/baguio.jpg",
     },
     {
-        from: "Angeles City",
-        to: "Subic",
-        label: "Leisure Trip",
+        title: "South Luzon",
+        label: "Leisure & Business",
+        description:
+            "Travel comfortably to Southern Luzon for vacations, business trips, and personal appointments.",
+        destinations: [
+            "Cavite",
+            "Laguna",
+            "Batangas",
+            "Tagaytay",
+            "Quezon Province",
+        ],
+        image: "/images/routes/baguio.jpg",
+    },
+    {
+        title: "Airport Transfers",
+        label: "Airport Pickup & Drop-off",
+        description:
+            "Reliable private airport transportation for arriving and departing passengers.",
+        destinations: [
+            "Clark International Airport (CRK)",
+            "NAIA Terminal 1",
+            "NAIA Terminal 2",
+            "NAIA Terminal 3",
+            "NAIA Terminal 4",
+        ],
         image: "/images/routes/baguio.jpg",
     },
 ];
@@ -35,77 +92,134 @@ export default function PopularRoutes() {
     return (
         <section id="routes" className="bg-[#080A09] py-24 md:py-32">
             <div className="w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24">
-
                 {/* Section Heading */}
-                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-                    <div className="max-w-2xl">
-                        <span className="text-sm font-semibold tracking-[0.25em] text-emerald-500">
-                            EXPLORE DESTINATIONS
-                        </span>
-                        <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-[#F5F5F0]">
-                            Popular Routes
-                        </h2>
-                        <p className="mt-5 text-[#A3AAA5] leading-relaxed">
-                            Wherever you&apos;re headed, enjoy a comfortable and reliable journey
-                            with our private transportation services.
-                        </p>
+                {/* Section Heading */}
+                <div className="relative mb-14 overflow-hidden rounded-2xl border border-[#26332B] bg-[#111512] px-6 py-10 md:px-10 md:py-14">
+                    {/* Decorative Background */}
+                    <div className="pointer-events-none absolute -right-10 -top-20 h-72 w-72 rounded-full border border-rose-500/10" />
+                    <div className="pointer-events-none absolute -right-2 -top-12 h-56 w-56 rounded-full border border-rose-500/10" />
+
+                    <div className="relative z-10 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+                        {/* Heading */}
+                        <div>
+                            <div className="mb-7 flex items-center gap-3">
+                                
+                                <span className="h-px w-10 bg-rose-500/60" />
+                                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#A3AAA5]">
+                                    Our Destinations
+                                </span>
+                            </div>
+
+                            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#F5F5F0] md:text-5xl lg:text-6xl">
+                                Wherever the Road
+                                <span className="block text-rose-500">
+                                    Takes You.
+                                </span>
+                            </h2>
+                        </div>
+
+                        {/* Description */}
+                        <div className="max-w-lg lg:ml-auto">
+
+                            <p className="text-sm leading-7 text-[#C2C9C3]">
+                                HEISENBERG CAR RENTALS provides private transportation from
+                                Angeles City, Pampanga to Manila and destinations throughout
+                                Luzon.
+                            </p>
+
+                            <p className="mt-3 text-sm leading-7 text-[#A3AAA5]">
+                                From airport transfers and business trips to family getaways
+                                and long-distance journeys, enjoy comfortable rides with
+                                professional drivers.
+                            </p>
+
+                            <div className="mt-7 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-500">
+                                <span>Pampanga</span>
+                                <span className="text-[#526057]">/</span>
+                                <span>Manila</span>
+                                <span className="text-[#526057]">/</span>
+                                <span>North & South Luzon</span>
+                            </div>
+                        </div>
                     </div>
-                    <span className="text-sm text-[#A3AAA5]">
-                        Your journey starts here.
-                    </span>
                 </div>
 
-                {/* Route Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                {/* Destination Cards */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                     {routes.map((route, index) => (
                         <div
-                            key={route.to}
-                            className="group relative min-h-95 overflow-hidden rounded-2xl bg-[#111512]"
+                            key={route.title}
+                            className="group flex flex-col overflow-hidden rounded-xl border border-[#26332B] bg-[#111512] transition-all duration-300 hover:border-rose-700/70"
                         >
-                            <Image
-                                src={route.image}
-                                alt={`${route.from} to ${route.to}`}
-                                fill
-                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
+                            {/* Destination Image */}
+                            <div className="relative aspect-[16/9] overflow-hidden bg-[#171D19]">
+                                <Image
+                                    src={route.image}
+                                    alt={`${route.title} - HEISENBERG CAR RENTALS`}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
 
-                            {/* Image Overlay */}
-                            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
+                                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
 
-                            {/* Route Content */}
-                            <div className="absolute inset-0 flex flex-col justify-between p-6">
-                                <div className="flex justify-between items-start">
-                                    <span className="rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs text-white backdrop-blur-md">
-                                        {route.label}
+                                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-md">
+                                    {route.label}
+                                </span>
+
+                                <span className="absolute bottom-4 right-4 text-xs font-medium tracking-widest text-white/70">
+                                    0{index + 1}
+                                </span>
+                            </div>
+
+                            {/* Destination Details */}
+                            <div className="flex flex-1 flex-col p-5">
+                                <h3 className="text-lg font-semibold text-[#F5F5F0]">
+                                    {route.title}
+                                </h3>
+
+                                <p className="mt-2 text-xs leading-6 text-[#A3AAA5]">
+                                    {route.description}
+                                </p>
+
+                                {/* Popular Destinations */}
+                                <div className="mt-5">
+                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-rose-500">
+                                        Popular Destinations
                                     </span>
-                                    <span className="text-sm font-medium text-white/60">
-                                        0{index + 1}
-                                    </span>
+
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {route.destinations.slice(0, 5).map((destination) => (
+                                            <span
+                                                key={destination}
+                                                className="rounded-md border border-[#26332B] bg-[#171D19] px-2.5 py-1.5 text-[10px] text-[#C2C9C3]"
+                                            >
+                                                {destination}
+                                            </span>
+                                        ))}
+
+                                        {route.destinations.length > 5 && (
+                                            <span className="rounded-md bg-rose-900/30 px-2.5 py-1.5 text-[10px] text-rose-400">
+                                                +{route.destinations.length - 5} more
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
 
-                                <div>
-                                    <div className="flex items-center gap-2 text-sm text-emerald-400">
-                                        <MapPin size={15} />
-                                        <span>{route.from}</span>
-                                    </div>
-
-                                    <h3 className="mt-2 text-2xl font-semibold text-white">
-                                        {route.to}
-                                    </h3>
-
-                                    <div className="mt-6 border-t border-white/20 pt-5">
+                                {/* Quote Link */}
+                                <div className="mt-auto pt-5">
+                                    <div className="border-t border-[#26332B] pt-4">
                                         <Link
                                             href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                                                `Hi! I would like to get a quote for transportation from ${route.from} to ${route.to}.`
+                                                `Hi! I would like to get a quote for transportation to ${route.title}.`
                                             )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center justify-between text-sm font-medium text-white transition-colors hover:text-emerald-400"
+                                            className="flex items-center justify-between text-xs font-semibold text-[#F5F5F0] transition-colors hover:text-rose-400"
                                         >
                                             Get a Quote
                                             <ArrowUpRight
-                                                size={19}
+                                                size={17}
                                                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                                             />
                                         </Link>

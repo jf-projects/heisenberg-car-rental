@@ -32,7 +32,7 @@ const pickupIcon = L.divIcon({
 
 const dropoffIcon = L.divIcon({
     className: "",
-    html: `<div style="width:18px;height:18px;background:#168553;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #0005"></div>`,
+    html: `<div style="width:18px;height:18px;background:#E11D48;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #0005"></div>`,
     iconSize: [18, 18],
     iconAnchor: [9, 9],
 });

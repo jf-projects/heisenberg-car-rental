@@ -1,3 +1,4 @@
+
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
@@ -13,15 +14,6 @@ import {
 import { siteConfig } from "@/config/site";
 import LocationAutocomplete from "./LocationAutocomplete";
 import type { FeatureCollection } from "geojson";
-
-// const RouteMap = dynamic(() => import("./RouteMap"), {
-//     ssr: false,
-//     loading: () => (
-//         <div className="flex h-[320px] items-center justify-center bg-[#F5F6F5] text-sm text-[#68716B]">
-//             Loading map...
-//         </div>
-//     ),
-// });
 
 const RouteMap = dynamic(
     () => import("./RouteMap"),
@@ -174,6 +166,25 @@ export default function QuoteForm() {
         return `${hours} hr ${minutes} mins`;
     };
 
+    // Format date as MM-DD-YYYY - Weekday
+    const formatDate = (date: FormDataEntryValue | null) => {
+        if (!date) return "One-way";
+
+        const [year, month, day] = String(date).split("-");
+        const parsedDate = new Date(
+            Number(year),
+            Number(month) - 1,
+            Number(day)
+        );
+
+        const formattedDate = `${month}-${day}-${year}`;
+        const weekday = parsedDate.toLocaleDateString("en-US", {
+            weekday: "long",
+        });
+
+        return `${formattedDate} - ${weekday}`;
+    };
+
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -190,9 +201,9 @@ Phone: ${form.get("phone")}
 *Trip Details*
 Pickup Location: ${form.get("pickup")}
 Drop-off Location: ${form.get("dropoff")}
-Pickup Date: ${form.get("pickupDate")}
+Pickup Date: ${formatDate(form.get("pickupDate"))}
 Pickup Time: ${form.get("pickupTime")}
-Return Date: ${form.get("returnDate") || "One-way"}
+Return Date: ${formatDate(form.get("returnDate"))}
 Vehicle: ${form.get("vehicle")}
 Passengers: ${form.get("passengers")}
 
@@ -206,7 +217,7 @@ ${form.get("message") || "None"}
     };
 
     const inputClass =
-        "w-full bg-[#F5F6F5] border border-[#D9DFDA] px-4 py-3.5 text-sm text-[#111713] outline-none transition placeholder:text-[#929B95] focus:border-[#168553] focus:bg-white focus:ring-2 focus:ring-[#168553]/10";
+        "w-full bg-[#F5F6F5] border border-[#D9DFDA] px-4 py-3.5 text-sm text-[#111713] outline-none transition placeholder:text-[#929B95] focus:border-[#E11D48] focus:bg-white focus:ring-2 focus:ring-[#E11D48]/10";
 
     const labelClass = "mb-2 block text-sm font-semibold text-[#26332B]";
 
@@ -217,15 +228,14 @@ ${form.get("message") || "None"}
         <section className="pb-24 pt-6 md:pb-32">
             <div className="w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24">
                 <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
-
                     {/* LEFT CONTENT */}
                     <div>
-                        <span className="text-xs font-semibold tracking-[0.25em] text-[#168553] uppercase">
+                        <span className="text-xs font-semibold tracking-[0.25em] text-[#E11D48] uppercase">
                             Let&apos;s Get You Moving
                         </span>
 
                         <h1 className="mt-5 text-4xl md:text-5xl xl:text-6xl font-semibold leading-tight text-white">
-                            Request a <span className="text-[#168553]">Quote.</span>
+                            Request a <span className="text-[#E11D48]">Quote.</span>
                         </h1>
 
                         <p className="mt-6 max-w-md text-[#A3AAA5] leading-relaxed">
@@ -236,7 +246,7 @@ ${form.get("message") || "None"}
 
                         <div className="mt-12 space-y-6">
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#168553]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
                                     <MessageCircle size={21} />
                                 </div>
                                 <div>
@@ -248,7 +258,7 @@ ${form.get("message") || "None"}
                             </div>
 
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#168553]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
                                     <MapPin size={21} />
                                 </div>
                                 <div>
@@ -260,7 +270,7 @@ ${form.get("message") || "None"}
                             </div>
 
                             <div className="flex gap-4">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#168553]">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#111512] text-[#E11D48]">
                                     <CalendarDays size={21} />
                                 </div>
                                 <div>
@@ -285,7 +295,6 @@ ${form.get("message") || "None"}
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-8">
-
                             {/* CONTACT DETAILS */}
                             <div>
                                 <h3 className={sectionTitleClass}>
@@ -548,7 +557,7 @@ ${form.get("message") || "None"}
                             {/* SUBMIT BUTTON */}
                             <button
                                 type="submit"
-                                className="group flex w-full items-center justify-center gap-3 bg-[#075E3B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#168553]"
+                                className="group flex w-full items-center justify-center gap-3 bg-[#075E3B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#E11D48]"
                             >
                                 Request a Quote
                                 <ArrowUpRight

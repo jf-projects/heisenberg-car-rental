@@ -19,10 +19,10 @@ export default function Header() {
 
                             <Link href="/" className="flex flex-col leading-none">
                                 <span className="text-xl md:text-2xl font-bold tracking-tight">
-                                    HEISEN<span className="text-emerald-500">BERG</span>
+                                    HEISEN<span className="text-rose-500">BERG</span>
                                 </span>
                                 <span className="text-[9px] tracking-[0.3em] text-gray-400 mt-1">
-                                    CAR RENTAL & TRANSFERS
+                                    PRIVATE TRANSPORTATION & TRANSFER SERVICES
                                 </span>
                             </Link>
                         </div>
@@ -33,7 +33,7 @@ export default function Header() {
                                 href={`https://wa.me/${siteConfig.whatsapp}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-sm text-gray-200 hover:text-emerald-400 transition"
+                                className="flex items-center gap-2 text-sm text-gray-200 hover:text-rose-400 transition"
                             >
                                 <MessageCircle size={17} />
                                 Chat on WhatsApp
@@ -41,7 +41,7 @@ export default function Header() {
 
                             <Link
                                 href="/quote"
-                                className="bg-emerald-700 hover:bg-emerald-600 text-white px-7 py-3 rounded-full text-sm font-semibold transition"
+                                className="bg-rose-700 hover:bg-rose-600 text-white px-7 py-3 rounded-full text-sm font-semibold transition"
                             >
                                 Get a Quote
                             </Link>
@@ -50,7 +50,7 @@ export default function Header() {
                         {/* Mobile Quote Button */}
                         <Link
                             href="/quote"
-                            className="lg:hidden bg-emerald-700 hover:bg-emerald-600 px-4 py-2.5 rounded-full text-xs font-semibold"
+                            className="lg:hidden bg-rose-700 hover:bg-rose-600 px-4 py-2.5 rounded-full text-xs font-semibold"
                         >
                             Get a Quote
                         </Link>
@@ -66,7 +66,7 @@ export default function Header() {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className="text-sm text-gray-300 hover:text-emerald-400 transition"
+                                className="text-sm text-gray-300 hover:text-rose-400 transition"
                             >
                                 {item.label}
                             </Link>

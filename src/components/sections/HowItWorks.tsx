@@ -40,7 +40,7 @@ export default function HowItWorks() {
 
                 {/* Section Heading */}
                 <div className="max-w-2xl mx-auto text-center mb-16">
-                    <span className="text-sm font-semibold tracking-[0.25em] text-emerald-500">
+                    <span className="text-sm font-semibold tracking-[0.25em] text-rose-500">
                         SIMPLE & CONVENIENT
                     </span>
                     <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-[#F5F5F0]">
@@ -61,7 +61,7 @@ export default function HowItWorks() {
                             <div key={step.number} className="relative group">
                                 {/* Step Number and Icon */}
                                 <div className="flex items-center justify-between mb-8">
-                                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-800/60 bg-emerald-950/50 text-emerald-400 transition-all duration-300 group-hover:bg-emerald-900/60 group-hover:border-emerald-600">
+                                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-rose-800/60 bg-rose-950/50 text-rose-400 transition-all duration-300 group-hover:bg-rose-900/60 group-hover:border-rose-600">
                                         <Icon size={28} strokeWidth={1.6} />
                                     </div>
                                     <span className="text-4xl font-semibold text-[#26332B]">
@@ -101,7 +101,7 @@ export default function HowItWorks() {
 
                     <Link
                         href="/quote"
-                        className="inline-flex items-center justify-center gap-3 rounded-md bg-emerald-700 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-600"
+                        className="inline-flex items-center justify-center gap-3 rounded-md bg-rose-700 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-rose-600"
                     >
                         Get a Quote
                         <ArrowRight size={18} />

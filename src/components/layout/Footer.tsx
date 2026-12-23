@@ -12,7 +12,7 @@ export default function Footer() {
                     {/* Brand */}
                     <div>
                         <Link href="/" className="text-2xl font-bold">
-                            HEISEN<span className="text-emerald-500">BERG</span>
+                            HEISEN<span className="text-rose-500">BERG</span>
                         </Link>
 
                         <p className="text-gray-400 text-sm leading-7 mt-5 max-w-xs">
@@ -30,7 +30,7 @@ export default function Footer() {
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="hover:text-emerald-400 transition"
+                                        className="hover:text-rose-400 transition"
                                     >
                                         {item.label}
                                     </Link>
@@ -45,17 +45,17 @@ export default function Footer() {
 
                         <ul className="space-y-4 text-sm text-gray-400">
                             <li className="flex gap-3 items-center">
-                                <Phone size={17} className="text-emerald-500" />
+                                <Phone size={17} className="text-rose-500" />
                                 {siteConfig.phone}
                             </li>
 
                             <li className="flex gap-3 items-center">
-                                <Mail size={17} className="text-emerald-500" />
+                                <Mail size={17} className="text-rose-500" />
                                 {siteConfig.email}
                             </li>
 
                             <li className="flex gap-3 items-start">
-                                <MapPin size={17} className="text-emerald-500 shrink-0" />
+                                <MapPin size={17} className="text-rose-500 shrink-0" />
                                 {siteConfig.address}
                             </li>
                         </ul>
@@ -71,7 +71,7 @@ export default function Footer() {
 
                         <Link
                             href="/quote"
-                            className="inline-block bg-emerald-700 hover:bg-emerald-600 px-6 py-3 rounded-full text-sm font-semibold transition"
+                            className="inline-block bg-rose-700 hover:bg-rose-600 px-6 py-3 rounded-full text-sm font-semibold transition"
                         >
                             Request a Quote
                         </Link>
@@ -80,7 +80,7 @@ export default function Footer() {
                             href={`https://wa.me/${siteConfig.whatsapp}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 mt-5 text-sm text-gray-400 hover:text-emerald-400 transition"
+                            className="flex items-center gap-2 mt-5 text-sm text-gray-400 hover:text-rose-400 transition"
                         >
                             <MessageCircle size={17} />
                             Chat on WhatsApp
