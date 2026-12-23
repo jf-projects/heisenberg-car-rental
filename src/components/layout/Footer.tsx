@@ -54,10 +54,10 @@ export default function Footer() {
                                 {siteConfig.email}
                             </li>
 
-                            <li className="flex gap-3 items-start">
+                            {/* <li className="flex gap-3 items-start">
                                 <MapPin size={17} className="text-rose-500 shrink-0" />
                                 {siteConfig.address}
-                            </li>
+                            </li> */}
                         </ul>
                     </div>
 

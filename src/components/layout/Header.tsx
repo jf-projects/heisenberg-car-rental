@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import { siteConfig } from "@/config/site";
-
+import Image from "next/image";
 export default function Header() {
     return (
         <header className="absolute top-0 left-0 z-50 w-full text-white">
@@ -17,13 +17,23 @@ export default function Header() {
                                 <MobileMenu />
                             </div>
 
-                            <Link href="/" className="flex flex-col leading-none">
-                                <span className="text-xl md:text-2xl font-bold tracking-tight">
-                                    HEISEN<span className="text-rose-500">BERG</span>
-                                </span>
-                                <span className="text-[9px] tracking-[0.3em] text-gray-400 mt-1">
-                                    PRIVATE TRANSPORTATION & TRANSFER SERVICES
-                                </span>
+                            <Link href="/" className="flex items-center gap-3">
+                                <Image
+                                    src="/images/logo.png"
+                                    alt="Heisenberg Car Rentals Logo"
+                                    width={42}
+                                    height={42}
+                                    className="h-10 w-10 object-contain"
+                                    priority
+                                />
+                                <div className="flex flex-col leading-none">
+                                    <span className="text-xl md:text-2xl font-bold tracking-tight">
+                                        HEISEN<span className="text-rose-500">BERG</span>
+                                    </span>
+                                    <span className="mt-1 text-[9px] tracking-[0.2em] text-gray-400">
+                                        PRIVATE TRANSPORTATION & TRANSFER SERVICES
+                                    </span>
+                                </div>
                             </Link>
                         </div>
 
