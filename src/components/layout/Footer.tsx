@@ -1,6 +1,7 @@
 
 import Link from "next/link";
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { MessageCircle, Phone, Mail } from "lucide-react";
+import { FaFacebook } from "react-icons/fa";
 import { siteConfig } from "@/config/site";
 
 export default function Footer() {
@@ -54,10 +55,16 @@ export default function Footer() {
                                 {siteConfig.email}
                             </li>
 
-                            {/* <li className="flex gap-3 items-start">
-                                <MapPin size={17} className="text-rose-500 shrink-0" />
-                                {siteConfig.address}
-                            </li> */}
+                            <li className="flex gap-3 items-start">
+                                <FaFacebook size={17} className="text-rose-500 shrink-0" />
+                                <a
+                                    href={siteConfig.facebook}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Heisenberg Car Rental
+                                </a>
+                            </li>
                         </ul>
                     </div>
 

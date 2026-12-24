@@ -7,6 +7,7 @@ export const siteConfig = {
     email: "adrisuperlakas2.0@gmail.com",
     phone: "+639552372673",
     address: "Your business address",
+    facebook: "https://www.facebook.com/heisenberg.car.rentals",
     navigation: [
         { label: "Home", href: "/" },
         { label: "About Us", href: "/about" },

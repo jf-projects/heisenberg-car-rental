@@ -25,9 +25,14 @@ export default function MobileMenu() {
             {isOpen && (
                 <div className="fixed inset-0 z-100 min-h-dvh bg-[#080A09]">
                     <div className="flex items-center justify-between p-6 border-b border-white/10">
-                        <span className="text-xl font-bold text-white">
-                            HEISEN<span className="text-rose-500">BERG</span>
-                        </span>
+                        <div className="flex flex-col leading-none">
+                            <span className="text-xl font-bold text-white">
+                                HEISEN<span className="text-rose-500">BERG</span>
+                            </span>
+                            <span className="mt-1 text-[9px] tracking-[0.2em] text-gray-400">
+                                PRIVATE TRANSPORTATION & TRANSFER SERVICES
+                            </span>
+                        </div>
 
                         <button onClick={closeMenu} aria-label="Close menu">
                             <X size={26} className="text-white hover:text-rose-400 transition" />

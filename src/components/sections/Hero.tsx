@@ -19,12 +19,12 @@ export default function Hero() {
                 <source src="/videos/hero-video.mp4" type="video/mp4" />
             </video>
 
-            {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/55" />
+            {/* Lighter Video Overlay */}
+            <div className="absolute inset-0 bg-black/25" />
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-r from-black via-black/75 to-black/20" />
-            <div className="absolute inset-0 bg-linear-to-t from-[#080A09] via-transparent to-black/30" />
+            {/* Subtle Gradient Overlays */}
+            <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-[#080A09]/70 via-transparent to-black/10" />
 
             {/* Hero Content */}
             <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24 pt-36 pb-20 md:pt-40 md:pb-24">
@@ -32,13 +32,13 @@ export default function Hero() {
                     {/* Eyebrow */}
                     <div className="flex items-center gap-3 mb-7">
                         <span className="w-10 h-0.5 bg-rose-500" />
-                        <span className="text-rose-400 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
-                            Heisenberg Car Rental & Transfers
+                        <span className="text-rose-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
+                            Heisenberg Private Transportation & Transfer Services
                         </span>
                     </div>
 
                     {/* Heading */}
-                    <h1 className="text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.05] tracking-tight">
+                    <h1 className="font-(family-name:--font-montserrat) text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight">
                         Your Journey.
                         <br />
                         <span className="text-rose-500">Our Priority.</span>
@@ -67,10 +67,10 @@ export default function Hero() {
                             href={`https://wa.me/${siteConfig.whatsapp}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-3 border border-white/30 hover:border-rose-500 hover:bg-rose-500/10 text-white px-8 py-4 rounded-md text-sm font-semibold transition-all duration-300"
+                            className="inline-flex items-center justify-center gap-3 border border-[#D4AF37] bg-[#D4AF37] hover:bg-[#C5A028] hover:border-[#C5A028] text-[#080A09] px-8 py-4 rounded-md text-sm font-bold transition-all duration-300"
                         >
                             <MessageCircle size={18} />
-                            Chat on WhatsApp
+                            BOOK YOUR RIDE
                         </a>
                     </div>
 
