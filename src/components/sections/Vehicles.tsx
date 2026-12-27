@@ -82,7 +82,7 @@ export default function Vehicles() {
                             className="group flex h-full w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#080A09] bg-[#080A09] transition-all duration-300 hover:border-rose-700/70 sm:w-[45%] xl:w-auto"
                         >
                             {/* Vehicle Image */}
-                            <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-[#3B0B16]">
+                            <div className="relative aspect-video shrink-0 overflow-hidden bg-[#3B0B16]">
                                 <Image
                                     src={vehicle.image}
                                     alt={vehicle.name}
@@ -102,12 +102,12 @@ export default function Vehicles() {
                                     {vehicle.name}
                                 </h3>
 
-                                <p className="mt-2 min-h-[72px] text-xs leading-6 text-[#D0BFC3]">
+                                <p className="mt-2 min-h-18 text-xs leading-6 text-[#D0BFC3]">
                                     {vehicle.description}
                                 </p>
 
                                 {/* Available Models */}
-                                <div className="mt-4 min-h-[112px]">
+                                <div className="mt-4 min-h-28">
                                     <span className="text-[10px] font-semibold uppercase tracking-widest text-rose-400">
                                         Available Models
                                     </span>
@@ -152,7 +152,7 @@ export default function Vehicles() {
                                         href={`/quote?vehicle=${encodeURIComponent(vehicle.category.toLowerCase())}`}
                                         className="flex w-full items-center justify-center gap-2 rounded-full bg-rose-700 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-rose-600"
                                     >
-                                        Get a Quote
+                                        BOOK YOUR RIDE
                                         <ArrowUpRight size={15} />
                                     </Link>
                                 </div>

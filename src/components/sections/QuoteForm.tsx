@@ -84,9 +84,6 @@ export default function QuoteForm() {
                 "SUV",
                 "Sedan",
                 "Van",
-                "Premium SUV",
-                "Premium Van",
-                "MPV",
                 "Any Available Vehicle",
             ];
 
@@ -235,7 +232,6 @@ export default function QuoteForm() {
 
 *Contact Details*
 Name: ${form.get("name")}
-Email: ${form.get("email")}
 Phone: ${form.get("phone")}
 
 *Trip Details*
@@ -301,11 +297,29 @@ ${form.get("message") || "None"}
                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f3eeef] text-[#E11D48]">
                                     <MapPin size={21} />
                                 </div>
-                                <div>
+                                <div className="flex-1">
                                     <h3 className="font-medium text-white">Flexible Destinations</h3>
                                     <p className="mt-1 text-sm text-[#A3AAA5]">
-                                        Airport transfers, city trips, and long-distance travel.
+                                        We provide private transportation for:
                                     </p>
+                                    <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                                        {[
+                                            "PAMPANGA TRANSFERS",
+                                            "MANILA TRANSFERS",
+                                            "CLARK AIRPORT TRANSFERS",
+                                            "NAIA AIRPORT TRANSFERS",
+                                            "LONG-DISTANCE TRIPS",
+                                            "OUT-OF-TOWN TRAVEL",
+                                        ].map((service) => (
+                                            <li
+                                                key={service}
+                                                className="flex items-center gap-2 text-xs font-medium tracking-wide text-[#D4CBCD]"
+                                            >
+                                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]" />
+                                                {service}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
 
@@ -353,7 +367,7 @@ ${form.get("message") || "None"}
                                         />
                                     </div>
 
-                                    <div>
+                                    {/* <div>
                                         <label className={labelClass}>Email Address *</label>
                                         <input
                                             name="email"
@@ -362,7 +376,7 @@ ${form.get("message") || "None"}
                                             className={inputClass}
                                             required
                                         />
-                                    </div>
+                                    </div> */}
 
                                     <div>
                                         <label className={labelClass}>Phone Number *</label>
@@ -564,6 +578,7 @@ ${form.get("message") || "None"}
                                             <option value="MPV">MPV / SUV</option>
                                             <option value="Sedan">Sedan</option>
                                             <option value="Van">Van</option>
+                                            <option value="Any">Any Available Vehicle</option>
                                         </select>
                                     </div>
                                 </div>

@@ -1,9 +1,54 @@
 
-import Link from "next/link";
+"use client";
+
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export default function Hero() {
+    const bookingMessage = `WELCOME TO HEISENBERG CAR RENTALS!
+
+Thank you for reaching out to us!
+
+Kindly provide the following details for booking and quotation:
+
+📅 Travel Date & Time:
+👤 Name:
+📱 Contact Number:
+📍 Pick-up Address:
+🏁 Drop-off Address:
+👥 Total Pax:
+🧳 Luggage / Bags:
+📝 Remarks:
+
+Thank you for considering HEISENBERG CAR RENTALS!
+We look forward to serving you! 🚘`;
+
+    const whatsappQuoteUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(bookingMessage)}`;
+    const whatsappBookingUrl = `https://wa.me/${siteConfig.whatsapp}`;
+
+    const handleWhatsAppClick = (
+        event: React.MouseEvent<HTMLAnchorElement>,
+        url: string
+    ) => {
+        event.preventDefault();
+
+        const newWindow = window.open("about:blank", "_blank");
+
+        const audio = new Audio("/sounds/accelaration.wav");
+        audio.volume = 0.7;
+        audio.play().catch((error) => {
+            console.error("Audio playback failed:", error);
+        });
+
+        setTimeout(() => {
+            if (newWindow && !newWindow.closed) {
+                newWindow.location.href = url;
+            } else {
+                window.location.href = url;
+            }
+        }, 1000);
+    };
+
     return (
         <section className="relative min-h-screen flex items-center overflow-hidden bg-[#080A09]">
             {/* Background Video */}
@@ -16,7 +61,7 @@ export default function Hero() {
                 poster="/images/hero-car.jpg"
                 className="absolute inset-0 h-full w-full object-cover object-center"
             >
-                <source src="/videos/hero-video.mp4" type="video/mp4" />
+                <source src="/videos/hero-video-alt.mp4" type="video/mp4" />
             </video>
 
             {/* Lighter Video Overlay */}
@@ -52,8 +97,11 @@ export default function Hero() {
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-10">
-                        <Link
-                            href="/quote"
+                        <a
+                            href={whatsappQuoteUrl}
+                            onClick={(event) => handleWhatsAppClick(event, whatsappQuoteUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="group inline-flex items-center justify-center gap-3 bg-rose-700 hover:bg-rose-600 text-white px-8 py-4 rounded-md text-sm font-semibold transition-all duration-300"
                         >
                             Get a Quote
@@ -61,10 +109,11 @@ export default function Hero() {
                                 size={18}
                                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                             />
-                        </Link>
+                        </a>
 
                         <a
-                            href={`https://wa.me/${siteConfig.whatsapp}`}
+                            href={whatsappBookingUrl}
+                            onClick={(event) => handleWhatsAppClick(event, whatsappBookingUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-3 border border-[#D4AF37] bg-[#D4AF37] hover:bg-[#C5A028] hover:border-[#C5A028] text-[#080A09] px-8 py-4 rounded-md text-sm font-bold transition-all duration-300"
@@ -76,7 +125,7 @@ export default function Hero() {
 
                     {/* Bottom Highlights */}
                     <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-16 pt-7 border-t border-white/20">
-                        {["COMFORT", "RELIABILITY", "CONVENIENCE"].map((item) => (
+                        {["SAFE", "RELIABLE", "AFFORDABLE"].map((item) => (
                             <div key={item} className="flex items-center gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                                 <span className="text-[10px] md:text-xs tracking-[0.2em] text-gray-300">
@@ -84,6 +133,11 @@ export default function Hero() {
                                 </span>
                             </div>
                         ))}
+
+                    </div>
+                    <div>
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">Your go-to car rental service 💯
+                            Trusted by satisfied client</p>
                     </div>
                 </div>
             </div>
