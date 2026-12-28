@@ -52,7 +52,7 @@ We look forward to serving you! 🚘`;
             window.location.href = whatsappBookingUrl;
         }, 1500);
     };
-    
+
     const handleGetQuoteClick = () => {
         const audio = new Audio("/sounds/accelaration.wav");
         audio.volume = 0.7;
@@ -109,7 +109,7 @@ We look forward to serving you! 🚘`;
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 mt-10">
+                    <div className="font-(family-name:--font-montserrat) flex flex-col sm:flex-row gap-4 mt-10">
                         {/* Get a Quote - Goes to Quote Page */}
                         <Link
                             href="/quote"
@@ -140,7 +140,7 @@ We look forward to serving you! 🚘`;
                             <MessageCircle size={26} />
 
                             <span className="flex flex-col items-start">
-                                <span className="text-lg md:text-xl font-extrabold tracking-wide">
+                                <span className=" text-lg md:text-xl font-extrabold tracking-wide">
                                     BOOK YOUR RIDE
                                 </span>
                                 <span className="text-xs md:text-sm font-semibold tracking-wider">

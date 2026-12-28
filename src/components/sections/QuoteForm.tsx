@@ -5,9 +5,6 @@ import { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import {
     ArrowUpRight,
-    CalendarDays,
-    MapPin,
-    MessageCircle,
     Route,
     LoaderCircle,
 } from "lucide-react";

@@ -38,7 +38,7 @@ const routes = [
             "Parañaque",
             "Mandaluyong",
         ],
-        image: "/images/routes/manila.jpg",
+        image: "/images/routes/okada-manila.jpg",
     },
     {
         title: "North Luzon",
@@ -69,7 +69,7 @@ const routes = [
             "Tagaytay",
             "Quezon Province",
         ],
-        image: "/images/routes/tagaytay.jpg",
+        image: "/images/routes/south-luzon.jpg",
     },
     {
         title: "Airport Transfers",
