@@ -23,30 +23,39 @@ Kindly provide the following details for booking and quotation:
 Thank you for considering HEISENBERG CAR RENTALS!
 We look forward to serving you! 🚘`;
 
-    const whatsappQuoteUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(bookingMessage)}`;
-    const whatsappBookingUrl = `https://wa.me/${siteConfig.whatsapp}`;
+    // Remove +, spaces, and other non-numeric characters
+    const phoneNumber = siteConfig.whatsapp.replace(/\D/g, "");
+
+    // WhatsApp Web URLs
+    const whatsappQuoteUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(bookingMessage)}`;
+    const whatsappBookingUrl = `https://wa.me/${phoneNumber}`;
+
+    // WhatsApp App URLs
+    const whatsappQuoteAppUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(bookingMessage)}`;
+    const whatsappBookingAppUrl = `whatsapp://send?phone=${phoneNumber}`;
 
     const handleWhatsAppClick = (
         event: React.MouseEvent<HTMLAnchorElement>,
-        url: string
+        webUrl: string,
+        appUrl: string
     ) => {
         event.preventDefault();
 
-        const newWindow = window.open("about:blank", "_blank");
-
+        // Play WAV sound
         const audio = new Audio("/sounds/accelaration.wav");
         audio.volume = 0.7;
+
         audio.play().catch((error) => {
             console.error("Audio playback failed:", error);
         });
 
+        // Try opening WhatsApp app
+        window.location.href = appUrl;
+
+        // Fallback to WhatsApp Web if the app doesn't open
         setTimeout(() => {
-            if (newWindow && !newWindow.closed) {
-                newWindow.location.href = url;
-            } else {
-                window.location.href = url;
-            }
-        }, 1000);
+            window.location.href = webUrl;
+        }, 1500);
     };
 
     return (
@@ -97,11 +106,16 @@ We look forward to serving you! 🚘`;
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-10">
+                        {/* Get a Quote */}
                         <a
                             href={whatsappQuoteUrl}
-                            onClick={(event) => handleWhatsAppClick(event, whatsappQuoteUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            onClick={(event) =>
+                                handleWhatsAppClick(
+                                    event,
+                                    whatsappQuoteUrl,
+                                    whatsappQuoteAppUrl
+                                )
+                            }
                             className="group inline-flex items-center justify-center gap-3 bg-rose-700 hover:bg-rose-600 text-white px-8 py-4 rounded-md text-sm font-semibold transition-all duration-300"
                         >
                             Get a Quote
@@ -111,11 +125,16 @@ We look forward to serving you! 🚘`;
                             />
                         </a>
 
+                        {/* Book Your Ride */}
                         <a
                             href={whatsappBookingUrl}
-                            onClick={(event) => handleWhatsAppClick(event, whatsappBookingUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            onClick={(event) =>
+                                handleWhatsAppClick(
+                                    event,
+                                    whatsappBookingUrl,
+                                    whatsappBookingAppUrl
+                                )
+                            }
                             className="inline-flex items-center justify-center gap-3 border border-[#D4AF37] bg-[#D4AF37] hover:bg-[#C5A028] hover:border-[#C5A028] text-[#080A09] px-8 py-4 rounded-md text-sm font-bold transition-all duration-300"
                         >
                             <MessageCircle size={18} />
@@ -133,11 +152,13 @@ We look forward to serving you! 🚘`;
                                 </span>
                             </div>
                         ))}
-
                     </div>
+
                     <div>
-                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">Your go-to car rental service 💯
-                            Trusted by satisfied client</p>
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">
+                            Your go-to car rental service 💯
+                            Trusted by satisfied client
+                        </p>
                     </div>
                 </div>
             </div>
