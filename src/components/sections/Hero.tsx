@@ -72,17 +72,18 @@ We look forward to serving you! 🚘`;
                 playsInline
                 preload="auto"
                 poster="/images/hero-car.jpg"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                // className="absolute inset-0 h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
             >
                 <source src="/videos/hero-video-alt.mp4" type="video/mp4" />
             </video>
 
             {/* Lighter Video Overlay */}
-            <div className="absolute inset-0 bg-black/25" />
+            <div className="absolute inset-0 bg-black/10" />
 
             {/* Subtle Gradient Overlays */}
-            <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/30 to-transparent" />
-            <div className="absolute inset-0 bg-linear-to-t from-[#080A09]/70 via-transparent to-black/10" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/45 via-black/15 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-[#080A09]/45 via-transparent to-black/5" />
 
             {/* Hero Content */}
             <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-24 pt-36 pb-20 md:pt-40 md:pb-24">
