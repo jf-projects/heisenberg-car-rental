@@ -281,7 +281,7 @@ ${form.get("message") || "None"}
                         </p>
 
                         <div className="mt-12 space-y-6">
-                            <div className="flex gap-4">
+                            {/* <div className="flex gap-4">
                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f3eeef] text-[#E11D48]">
                                     <MessageCircle size={21} />
                                 </div>
@@ -333,7 +333,7 @@ ${form.get("message") || "None"}
                                         Choose your preferred schedule and vehicle.
                                     </p>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
 

@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -23,21 +24,15 @@ Kindly provide the following details for booking and quotation:
 Thank you for considering HEISENBERG CAR RENTALS!
 We look forward to serving you! 🚘`;
 
-    // Remove +, spaces, and other non-numeric characters
+    // Clean phone number
     const phoneNumber = siteConfig.whatsapp.replace(/\D/g, "");
 
-    // WhatsApp Web URLs
-    const whatsappQuoteUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(bookingMessage)}`;
-    const whatsappBookingUrl = `https://wa.me/${phoneNumber}`;
-
-    // WhatsApp App URLs
-    const whatsappQuoteAppUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(bookingMessage)}`;
-    const whatsappBookingAppUrl = `whatsapp://send?phone=${phoneNumber}`;
+    // WhatsApp URLs
+    const whatsappBookingUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(bookingMessage)}`;
+    const whatsappBookingAppUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(bookingMessage)}`;
 
     const handleWhatsAppClick = (
-        event: React.MouseEvent<HTMLAnchorElement>,
-        webUrl: string,
-        appUrl: string
+        event: React.MouseEvent<HTMLAnchorElement>
     ) => {
         event.preventDefault();
 
@@ -50,12 +45,21 @@ We look forward to serving you! 🚘`;
         });
 
         // Try opening WhatsApp app
-        window.location.href = appUrl;
+        window.location.href = whatsappBookingAppUrl;
 
-        // Fallback to WhatsApp Web if the app doesn't open
+        // Fallback to WhatsApp Web
         setTimeout(() => {
-            window.location.href = webUrl;
+            window.location.href = whatsappBookingUrl;
         }, 1500);
+    };
+    
+    const handleGetQuoteClick = () => {
+        const audio = new Audio("/sounds/accelaration.wav");
+        audio.volume = 0.7;
+
+        audio.play().catch((error) => {
+            console.error("Audio playback failed:", error);
+        });
     };
 
     return (
@@ -86,7 +90,7 @@ We look forward to serving you! 🚘`;
                     {/* Eyebrow */}
                     <div className="flex items-center gap-3 mb-7">
                         <span className="w-10 h-0.5 bg-rose-500" />
-                        <span className="text-rose-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
+                        <span className="text-white-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
                             Heisenberg Private Transportation & Transfer Services
                         </span>
                     </div>
@@ -106,39 +110,43 @@ We look forward to serving you! 🚘`;
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-10">
-                        {/* Get a Quote */}
-                        <a
-                            href={whatsappQuoteUrl}
-                            onClick={(event) =>
-                                handleWhatsAppClick(
-                                    event,
-                                    whatsappQuoteUrl,
-                                    whatsappQuoteAppUrl
-                                )
-                            }
-                            className="group inline-flex items-center justify-center gap-3 bg-rose-700 hover:bg-rose-600 text-white px-8 py-4 rounded-md text-sm font-semibold transition-all duration-300"
+                        {/* Get a Quote - Goes to Quote Page */}
+                        <Link
+                            href="/quote"
+                            onClick={handleGetQuoteClick}
+                            className="group inline-flex items-center justify-center gap-4 bg-rose-700 hover:bg-rose-600 text-white px-8 py-4 rounded-md transition-all duration-300"
                         >
-                            Get a Quote
+                            <span className="flex flex-col items-start">
+                                <span className="text-lg md:text-xl font-extrabold tracking-wide">
+                                    GET A QUOTE
+                                </span>
+                                <span className="text-xs md:text-sm font-semibold tracking-wider text-white/80">
+                                    Request Your Free Quote
+                                </span>
+                            </span>
+
                             <ArrowUpRight
-                                size={18}
+                                size={24}
                                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                             />
-                        </a>
+                        </Link>
 
-                        {/* Book Your Ride */}
+                        {/* Book Your Ride - Opens WhatsApp */}
                         <a
                             href={whatsappBookingUrl}
-                            onClick={(event) =>
-                                handleWhatsAppClick(
-                                    event,
-                                    whatsappBookingUrl,
-                                    whatsappBookingAppUrl
-                                )
-                            }
-                            className="inline-flex items-center justify-center gap-3 border border-[#D4AF37] bg-[#D4AF37] hover:bg-[#C5A028] hover:border-[#C5A028] text-[#080A09] px-8 py-4 rounded-md text-sm font-bold transition-all duration-300"
+                            onClick={handleWhatsAppClick}
+                            className="inline-flex items-center justify-center gap-4 border border-[#D4AF37] bg-[#D4AF37] hover:bg-[#C5A028] hover:border-[#C5A028] text-[#080A09] px-8 py-4 rounded-md transition-all duration-300"
                         >
-                            <MessageCircle size={18} />
-                            BOOK YOUR RIDE
+                            <MessageCircle size={26} />
+
+                            <span className="flex flex-col items-start">
+                                <span className="text-lg md:text-xl font-extrabold tracking-wide">
+                                    BOOK YOUR RIDE
+                                </span>
+                                <span className="text-xs md:text-sm font-semibold tracking-wider">
+                                    Available 24/7
+                                </span>
+                            </span>
                         </a>
                     </div>
 
