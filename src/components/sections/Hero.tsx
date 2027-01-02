@@ -97,16 +97,28 @@ We look forward to serving you! 🚘`;
                     </div>
 
                     {/* Heading */}
-                    <h1 className="font-(family-name:--font-montserrat) text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight">
+                    {/* <h1 className="font-(family-name:--font-montserrat) text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight">
                         Your Journey.
                         <br />
                         <span className="text-rose-500">Our Priority.</span>
-                    </h1>
+                    </h1> */}
 
+                    <h1 className="font-(family-name:--font-montserrat) text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight">
+                        Car Rental in{" "}
+                        <span className="text-rose-500">Angeles City & Pampanga.</span>
+                    </h1>
+                    <p className="mt-4 text-lg sm:text-xl font-semibold text-white">
+                        Your Journey. Our Priority.
+                    </p>
+                    {/* Description */}
                     {/* Description */}
                     <p className="mt-6 text-sm md:text-base leading-7 text-gray-300 max-w-lg">
-                        Experience safe, reliable, and comfortable private transportation with professional drivers dedicated to making every journey convenient and hassle-free.
-                        Whether you need a ride within Angeles City, Clark Airport, or anywhere in Pampanga, require transfers to NAIA International Airport or anywhere in Metro Manila, or are planning a long-distance journey, HEISENBERG CAR RENTALS is ready to take you to your destination.
+                        Looking for car rental in Angeles City or Pampanga? HEISENBERG
+                        CAR RENTALS provides private car rental with professional
+                        drivers for comfortable and reliable transportation. Whether
+                        you need Clark Airport transfers, NAIA airport pickup and
+                        drop-off, trips to Metro Manila, or long-distance travel
+                        across Luzon, we&apos;re ready to take you to your destination.
                     </p>
 
                     {/* CTA Buttons */}
@@ -164,9 +176,14 @@ We look forward to serving you! 🚘`;
                     </div>
 
                     <div>
-                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">
+                        {/* <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">
                             Your go-to car rental service 💯
                             Trusted by satisfied client
+                        </p> */}
+
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">
+                            Your trusted private car rental and transportation service
+                            in Angeles City, Pampanga.
                         </p>
                     </div>
                 </div>

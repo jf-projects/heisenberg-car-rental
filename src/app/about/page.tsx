@@ -11,6 +11,35 @@ import {
     Target,
     HeartHandshake,
 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "About Our Car Rental Service in Pampanga",
+    description:
+        "Get to know HEISENBERG CAR RENTALS, a private transportation provider based in Angeles City, Pampanga. We offer reliable car rental services, airport transfers, and private rides throughout Luzon.",
+    openGraph: {
+        title: "About HEISENBERG CAR RENTALS | Angeles City & Pampanga",
+        description:
+            "Get to know HEISENBERG CAR RENTALS and our commitment to reliable private transportation, airport transfers, and comfortable journeys throughout Luzon.",
+        url: "/about",
+        type: "website",
+        images: [
+            {
+                url: "/images/og-image.jpeg",
+                width: 1200,
+                height: 630,
+                alt: "HEISENBERG CAR RENTALS - Private Transportation and Transfer Services",
+            },
+        ],
+    },
+    alternates: {
+        canonical: "/about",
+    },
+    robots: {
+        index: true,
+        follow: true,
+    },
+};
 
 const services = [
     {

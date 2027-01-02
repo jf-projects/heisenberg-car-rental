@@ -8,7 +8,7 @@ const routes = [
         title: "Angeles City & Pampanga",
         label: "Home Base",
         description:
-            "Private transportation throughout Angeles City, Clark, and Pampanga.",
+            "Private car rental and transportation services throughout Angeles City, Clark, and Pampanga, including airport pickups, local transfers, and trips to nearby destinations.",
         destinations: [
             "Angeles City",
             "Clark International Airport",
@@ -20,13 +20,13 @@ const routes = [
             "Porac",
             "Guagua",
         ],
-        image: "/images/routes/angeles-city.jpg",
+        image: "/images/routes/car-rental-angeles-city-pampanga.jpg",
     },
     {
         title: "Manila & Metro Manila",
         label: "City Transfers",
         description:
-            "Convenient private transfers to business districts, hotels, and destinations across Metro Manila.",
+            "Convenient private car transfers from Angeles City and Pampanga to Makati, BGC, Taguig, Quezon City, Manila, and other Metro Manila destinations.",
         destinations: [
             "NAIA Terminals 1–4",
             "Makati",
@@ -38,13 +38,13 @@ const routes = [
             "Parañaque",
             "Mandaluyong",
         ],
-        image: "/images/routes/okada-manila.jpg",
+        image: "/images/routes/private-car-transfer-manila.jpg",
     },
     {
         title: "North Luzon",
         label: "Out of Town",
         description:
-            "Comfortable long-distance transportation to destinations across Northern Luzon.",
+            "Comfortable long-distance car transfers from Pampanga to Subic, Bataan, Zambales, Tarlac, Pangasinan, La Union, Baguio, and other destinations in Northern Luzon.",
         destinations: [
             "Subic",
             "Olongapo",
@@ -55,13 +55,13 @@ const routes = [
             "La Union",
             "Baguio City",
         ],
-        image: "/images/routes/baguio.jpg",
+        image: "/images/routes/pampanga-to-baguio-car-transfer.jpg",
     },
     {
         title: "South Luzon",
         label: "Leisure & Business",
         description:
-            "Travel comfortably to Southern Luzon for vacations, business trips, and personal appointments.",
+            "Private transportation from Angeles City and Pampanga to Southern Luzon destinations, including Cavite, Laguna, Batangas, Quezon Province, and Tagaytay.",
         destinations: [
             "Cavite",
             "Laguna",
@@ -69,13 +69,13 @@ const routes = [
             "Tagaytay",
             "Quezon Province",
         ],
-        image: "/images/routes/south-luzon.jpg",
+        image: "/images/routes/pampanga-to-south-luzon-transfers.jpg",
     },
     {
         title: "Airport Transfers",
         label: "Airport Pickup & Drop-off",
         description:
-            "Reliable private airport transportation for arriving and departing passengers.",
+            "Reliable private airport transfers between Angeles City, Pampanga, Clark International Airport (CRK), and NAIA Terminals 1, 2, 3, and 4.",
         destinations: [
             "Clark International Airport (CRK)",
             "NAIA Terminal 1",
@@ -83,7 +83,7 @@ const routes = [
             "NAIA Terminal 3",
             "NAIA Terminal 4",
         ],
-        image: "/images/routes/naia.jpg",
+        image: "/images/routes/naia-clark-airport-transfers.jpg",
     },
 ];
 
@@ -102,17 +102,24 @@ export default function PopularRoutes() {
                         {/* Heading */}
                         <div>
                             <div className="mb-7 flex items-center gap-3">
-                                
+
                                 <span className="h-px w-10 bg-rose-500/60" />
                                 <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#A3AAA5]">
                                     Our Destinations
                                 </span>
                             </div>
 
-                            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#F5F5F0] md:text-5xl lg:text-6xl">
+                            {/* <h2 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#F5F5F0] md:text-5xl lg:text-6xl">
                                 Wherever the Road
                                 <span className="block text-rose-500">
                                     Takes You.
+                                </span>
+                            </h2> */}
+
+                            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#F5F5F0] md:text-5xl lg:text-6xl">
+                                Car Rental Routes Across
+                                <span className="block text-rose-500">
+                                    Pampanga, Manila & Luzon.
                                 </span>
                             </h2>
                         </div>
@@ -121,9 +128,10 @@ export default function PopularRoutes() {
                         <div className="max-w-lg lg:ml-auto">
 
                             <p className="text-sm leading-7 text-[#C2C9C3]">
-                                HEISENBERG CAR RENTALS provides private transportation from
-                                Angeles City, Pampanga to Manila and destinations throughout
-                                Luzon.
+                                HEISENBERG CAR RENTALS offers private car rental and
+                                transportation services in Angeles City and Pampanga,
+                                with convenient transfers to Manila and destinations
+                                throughout Luzon.
                             </p>
 
                             <p className="mt-3 text-sm leading-7 text-[#A3AAA5]">
@@ -154,7 +162,7 @@ export default function PopularRoutes() {
                             <div className="relative aspect-video overflow-hidden bg-[#171D19]">
                                 <Image
                                     src={route.image}
-                                    alt={`${route.title} - HEISENBERG CAR RENTALS`}
+                                    alt={`${route.title} for private transportation and car rental services by HEISENBERG CAR RENTALS`}
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"

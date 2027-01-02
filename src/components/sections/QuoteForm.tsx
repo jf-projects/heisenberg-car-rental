@@ -267,9 +267,14 @@ ${form.get("message") || "None"}
                             Let&apos;s Get You Moving
                         </span>
 
+
                         <h1 className="mt-5 text-4xl md:text-5xl xl:text-6xl font-semibold leading-tight text-white">
-                            Request a <span className="text-[#E11D48]">Quote.</span>
+                            Get a Car Rental Quote
+                            <span className="block text-[#E11D48]">
+                                in Angeles City & Pampanga
+                            </span>
                         </h1>
+
 
                         <p className="mt-6 max-w-md text-[#A3AAA5] leading-relaxed">
                             Tell us about your trip and we&apos;ll help you find the

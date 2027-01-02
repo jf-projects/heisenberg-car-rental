@@ -16,9 +16,9 @@ const vehicles = [
         passengers: "5 Passengers",
         luggage: "2 Bags",
         transmission: "Automatic",
-        image: "/images/vehicles/sedan.png",
+        image: "/images/vehicles/sedan-car-rental-angeles-city.png",
         description:
-            "Comfortable and practical sedans, perfect for airport transfers, business trips, and everyday transportation.",
+            "Comfortable sedans for private car rental, airport transfers, business trips, and everyday transportation around Angeles City, Pampanga, and nearby destinations.",
     },
     {
         name: "MPV / SUV",
@@ -32,9 +32,9 @@ const vehicles = [
         passengers: "7 Passengers",
         luggage: "3 Bags",
         transmission: "Automatic",
-        image: "/images/vehicles/suv.png",
+        image: "/images/vehicles/mpv-suv-rental-pampanga.png",
         description:
-            "Spacious and versatile vehicles, ideal for family trips, airport transfers, business travel, and group transportation.",
+            "Spacious MPVs and SUVs for family travel, private transportation, airport transfers, and group trips between Pampanga, Manila, and other destinations across Luzon.",
     },
     {
         name: "Passenger Van",
@@ -47,9 +47,9 @@ const vehicles = [
         passengers: "12 Passengers",
         luggage: "6 Bags",
         transmission: "Automatic",
-        image: "/images/vehicles/van.png",
+        image: "/images/vehicles/passenger-van-rental-pampanga.png",
         description:
-            "Spacious passenger vans designed for group travel, airport transfers, corporate transportation, and out-of-town trips.",
+            "Spacious passenger vans for group transportation, airport transfers, corporate travel, and long-distance trips from Angeles City and Pampanga to destinations across Luzon.",
     },
 ];
 
@@ -64,12 +64,13 @@ export default function Vehicles() {
                             Our Fleet
                         </span>
                         <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#F5F5F0] md:text-4xl">
-                            Choose Your Ride
+                            Our Car Rental Fleet
                         </h2>
                         <p className="mt-3 max-w-xl text-sm leading-6 text-[#A3AAA5]">
-                            Find the right vehicle for your journey. From comfortable
-                            sedans to spacious passenger vans, we have options for
-                            every travel need.
+                            Explore our private car rental options in Angeles City and
+                            Pampanga. Choose from comfortable sedans, spacious MPVs,
+                            SUVs, and passenger vans for airport transfers, Manila trips,
+                            family travel, and long-distance journeys.
                         </p>
                     </div>
                 </div>
@@ -85,7 +86,7 @@ export default function Vehicles() {
                             <div className="relative aspect-video shrink-0 overflow-hidden bg-[#3B0B16]">
                                 <Image
                                     src={vehicle.image}
-                                    alt={vehicle.name}
+                                    alt={`${vehicle.name} for private car rental and transportation in Angeles City and Pampanga`}
                                     fill
                                     sizes="(max-width: 640px) 78vw, (max-width: 1280px) 45vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
